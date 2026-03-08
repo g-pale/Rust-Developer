@@ -1,0 +1,53 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Cargo
+# Keep Cargo.lock for binaries/apps
+# Ignore it only for libraries if you explicitly want that
+# /Cargo.lock
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# macOS folders
+.Spotlight-V100
+.Trashes
+
+# Editors / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python / local venv (если рядом есть .venv)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Coverage / test artifacts
+coverage/
+*.profraw
+*.profdata
+
+# Temporary files
+tmp/
+temp/
+
+# OS-generated files
+Thumbs.db
+Desktop.ini

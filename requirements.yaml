@@ -1,0 +1,90 @@
+- id: FR-CORE-001
+  type: FR
+  title: Requirements Ingestion
+  description: The system MUST read and parse requirements from `requirements.yaml`. It MUST validate required fields (id, type, title, description, createdAt, updatedAt) and return a descriptive error if decoding fails.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-CORE-002
+  type: FR
+  title: Tasks Ingestion
+  description: The system MUST read and parse tasks from `tasks.yaml`. It MUST validate required fields and associate tasks with requirement IDs.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-SCAN-001
+  type: FR
+  title: Source Discovery
+  description: The system MUST recursively discover files with extensions `.rs`, `.ts`, `.js`, `.py`, `.dart`, and `.go`, ignoring unreadable paths safely.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-SCAN-002
+  type: FR
+  title: Annotation Extraction
+  description: The system MUST extract `@req <REQUIREMENT_ID>` annotations from comments (`//` or `#` depending on language). It MUST record the file path, line number, requirement ID, and code snippet.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-SCAN-003
+  type: FR
+  title: Annotation Classification
+  description: The system MUST classify an annotation as `test` if the file name matches `test_*`, `*_test.*`, or `*.test.*`. Otherwise, it MUST classify it as `impl`.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-ANALYTICS-001
+  type: FR
+  title: Coverage and Orphans
+  description: The system MUST compute each requirement's coverage (covered, partial, missing) based on `impl` and `test` annotations. It MUST also flag orphan annotations and orphan tasks.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-API-001
+  type: FR
+  title: Health and Stats Endpoints
+  description: The system MUST provide GET `/healthcheck` and GET `/stats` endpoints returning exact aggregated metrics and status schemas defined in the specification.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-API-002
+  type: FR
+  title: Requirements List Endpoint
+  description: The system MUST provide a GET `/requirements` endpoint. It MUST support `type` and `status` filters, and `sort` (id, updatedAt) with `order` (asc, desc) query parameters.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-API-003
+  type: FR
+  title: Requirement Detail Endpoint
+  description: The system MUST provide a GET `/requirements/{requirementId}` endpoint returning the requirement enriched with its tasks and annotations.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-API-004
+  type: FR
+  title: Annotations and Tasks Endpoints
+  description: The system MUST provide GET `/annotations` and GET `/tasks`. Output MUST be filterable. `/annotations` MUST be sorted by file then line. `/tasks` MUST support status/orphan filtering and sorting by ID.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-API-005
+  type: FR
+  title: Async Scan Endpoint
+  description: The system MUST provide POST `/scan` to trigger a non-blocking rescan returning 202 immediately, and GET `/scan` to poll scan state, duration, and completion bounds.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: FR-CLI-001
+  type: FR
+  title: CLI Scanning
+  description: The system MUST provide a CLI mode with a `scan` command sharing server logic. It MUST support at least `--requirements`, `--source`, `--tests`, and `--strict` arguments.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
+
+- id: AR-SAFE-001
+  type: AR
+  title: Error Safety
+  description: The system MUST NOT panic. It MUST return descriptive, structured HTTP errors with appropriate status codes on the server, and clear descriptive error text in CLI mode.
+  createdAt: 2026-03-08T14:22:33Z
+  updatedAt: 2026-03-08T14:22:33Z
